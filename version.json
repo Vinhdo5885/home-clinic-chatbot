@@ -1,0 +1,10 @@
+{
+  "version": "0.7.5-test",
+  "zipUrl": "https://github.com/Vinhdo5885/home-clinic-chatbot/releases/latest/download/Home-Clinic-Chatbot-Chrome.zip",
+  "sha256": "afd191badefde99e0f841d89fa6bda1b2e6d753124b3fbefc8efcff9db478a2c",
+  "highlights": [
+    "Home&Clinic - Chatbot 0.7.5-test: nhãn nút sát màn hình thật (Liên Thông Đơn Thuốc: Trạng thái đẩy cổng Đã đẩy/Chưa đẩy, Chọn kho, Gửi lại trên dòng), đang ở đúng màn hình thì bỏ bước bấm menu."
+  ],
+  "notes": "Bản kiểm tra, phát triển bởi VINHDH - VNPT HCM. Workflow Release tự tính lại sha256 khi đóng ZIP trên GitHub và commit version.json.",
+  "publishedAt": "2026-12-22T15:23:58.844432+00:00"
+}

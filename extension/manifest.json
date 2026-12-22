@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Home&Clinic - Chatbot",
+  "short_name": "Home&Clinic - Chatbot",
+  "version": "0.7.5",
+  "version_name": "0.7.5-test",
+  "description": "Bản kiểm tra Home&Clinic - Chatbot: hướng dẫn thao tác từng bước, highlight menu, đọc lỗi màn hình trên homeclinic.vncare.vn. Kho kiến thức chỉ gồm 136 kịch bản Home&Clinic (Đơn thuốc điện tử, Gói khám, UM EndUser v2.0.0, bản đồ menu thật 11 cấp 1 + 25 cấp 2, chi tiết màn hình thật khảo sát 22/12/2026 đợt 1-3 gồm đăng ký khám ĐĂNG KÝ (F8), khám lâm sàng LƯU (F9)/in toa/giấy nghỉ BHXH/chuyển viện, thu tiền nhấp đúp dòng, kê thuốc tiếp đón, liên thông đơn thuốc nhãn thật Trạng thái đẩy cổng Đã đẩy/Chưa đẩy + Chọn kho + Gửi lại trên dòng, đang ở đúng màn hình thì bỏ bước bấm menu, sổ tay thuốc, gói khám hộ gia đình, cấu hình chữ ký số/tài khoản liên thông/tra 60 khóa, Danh Mục/Báo Cáo/Hệ Thống/Tool Sửa Dữ Liệu, form Thêm danh mục, Nhân Viên kết nối đơn thuốc điện tử); câu trả lời ngắn gọn chỉ menu/tab/nút + thao tác chính, trường bắt buộc nói các ô có dấu *; bot chỉ lấy ngữ cảnh từ câu hỏi/hội thoại, không tự đọc trang ngoài Highlight/chip Đọc lỗi màn hình.",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Mở Home&Clinic - Chatbot",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "host_permissions": [
+    "https://homeclinic.vncare.vn/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://his-ai-support-relay.vinhdh-bdg.workers.dev/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://homeclinic.vncare.vn/*"
+      ],
+      "js": [
+        "sensitive-policy.js",
+        "home-clinic-menu.js",
+        "highlight.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sidepanel.html",
+        "icon128.png",
+        "logo.png"
+      ],
+      "matches": [
+        "https://homeclinic.vncare.vn/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

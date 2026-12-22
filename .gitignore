@@ -1,0 +1,6 @@
+dist/
+*.zip
+.DS_Store
+# Ảnh gốc được giải mã từ *.b64 khi đóng ZIP (xem README), không commit binary
+extension/*.png
+extension/*.webp
