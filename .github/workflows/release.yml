@@ -1,0 +1,64 @@
+name: Release Home&Clinic - Chatbot
+on:
+  push:
+    branches: [main]
+    paths: ['extension/**']
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Giải mã ảnh .b64 về PNG/WebP gốc
+        run: |
+          find extension -name '*.b64' -print0 | while IFS= read -r -d '' f; do
+            base64 -d "$f" > "${f%.b64}"
+            echo "decoded $f -> ${f%.b64}"
+          done
+          ls -l extension/*.png extension/*.webp
+      - name: Đóng 3 ZIP Chrome/Edge/Cốc Cốc
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version_name'])")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p dist
+          for B in Chrome Edge CocCoc; do
+            (cd extension && zip -r "../dist/Home-Clinic-Chatbot-$B.zip" . -x 'version.example.json' '*.b64')
+          done
+          ls -l dist
+      - name: Cập nhật version.json (sha256 bản Chrome)
+        run: |
+          SHA=$(sha256sum dist/Home-Clinic-Chatbot-Chrome.zip | cut -d' ' -f1)
+          python3 - "$SHA" <<'PY'
+          import json,sys,datetime
+          v=json.load(open('extension/manifest.json'))['version_name']
+          json.dump({
+            "version": v,
+            "zipUrl": "https://github.com/Vinhdo5885/home-clinic-chatbot/releases/latest/download/Home-Clinic-Chatbot-Chrome.zip",
+            "sha256": sys.argv[1],
+            "highlights": ["Home&Clinic - Chatbot "+v+": hướng dẫn thao tác từng bước trên homeclinic.vncare.vn, nhãn nút sát màn hình thật, đang ở đúng màn hình thì bỏ bước bấm menu."],
+            "notes": "Bản kiểm tra, phát triển bởi VINHDH - VNPT HCM.",
+            "publishedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()
+          }, open('version.json','w'), ensure_ascii=False, indent=2)
+          PY
+          cat version.json
+      - name: Commit version.json về main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add version.json
+          git diff --cached --quiet || git commit -m "version.json $VERSION [skip ci]"
+          git push
+      - name: Tạo Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: Home&Clinic - Chatbot ${{ env.VERSION }}
+          files: |
+            dist/Home-Clinic-Chatbot-Chrome.zip
+            dist/Home-Clinic-Chatbot-Edge.zip
+            dist/Home-Clinic-Chatbot-CocCoc.zip
+          make_latest: true
